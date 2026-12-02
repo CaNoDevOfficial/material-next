@@ -3,7 +3,7 @@
 
 > Fan-made concept and open letter — not an official Google project.
 
-🔗 **[Live Demo](https://github.io)**
+🔗 **[Live Demo](https://canodevofficial.github.io/material-next/)**  
 
 ---
 
