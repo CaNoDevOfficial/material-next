@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An unofficial open letter to Google proposing a consistent Material 3 experience across the Google app and Chrome.">
+<meta name="theme-color" content="#6750a4">
+<title>Google, It’s Time for Material 3 — Everywhere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&display=swap">
+<style>
+:root{--h:280;--r:37px;--el:3;--blur:10px;--d:1;--fs:1.05;--sh:1;color-scheme:light dark;
+--rs:calc(var(--r)*.55);--rm:calc(var(--r)*.75);--rl:var(--r);--rx:var(--r);--btn:var(--rm);
+--bg:light-dark(oklch(.985 .008 var(--h)),oklch(.17 .014 var(--h)));
+--s1:light-dark(oklch(.955 .016 var(--h)),oklch(.22 .02 var(--h)));
+--s2:light-dark(oklch(.93 .022 var(--h)),oklch(.27 .025 var(--h)));
+--pri:light-dark(oklch(.5 .18 var(--h)),oklch(.8 .12 var(--h)));
+--onp:light-dark(#fff,oklch(.3 .1 var(--h)));
+--pc:light-dark(oklch(.91 .06 var(--h)),oklch(.37 .1 var(--h)));
+--onpc:light-dark(oklch(.25 .1 var(--h)),oklch(.92 .05 var(--h)));
+--tc:light-dark(oklch(.9 .07 calc(var(--h) + 60)),oklch(.38 .08 calc(var(--h) + 60)));
+--ontc:light-dark(oklch(.27 .09 calc(var(--h) + 60)),oklch(.92 .05 calc(var(--h) + 60)));
+--tx:light-dark(oklch(.22 .02 var(--h)),oklch(.93 .01 var(--h)));
+--tx2:light-dark(oklch(.45 .02 var(--h)),oklch(.75 .02 var(--h)));
+--ol:light-dark(oklch(.8 .03 var(--h)),oklch(.4 .03 var(--h)));
+--sh1:0 calc(1px*var(--el)) calc(3px*var(--el)) rgb(0 0 0/calc(.14*var(--el)));
+--sh3:0 calc(6px*var(--el)) calc(24px*var(--el)) rgb(0 0 0/calc(.2*var(--el)));
+--p:calc(1rem*var(--d))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-pill=on]{--btn:999px}
+*{box-sizing:border-box}
+html{font-size:calc(16px*var(--fs));scroll-behavior:smooth;scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px));height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:400 1rem/1.65 "Roboto Flex",system-ui,sans-serif;font-variation-settings:"opsz" 18;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header{position:relative;z-index:1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:.6rem auto 0;max-width:1080px;width:calc(100% - 1.25rem);display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem .45rem 1.1rem;border-radius:var(--rx);background:color-mix(in oklab,var(--s1) 72%,transparent);backdrop-filter:blur(var(--blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.4);box-shadow:var(--sh1)}
+header b{font-weight:700;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
+header a{color:var(--tx2);text-decoration:none;padding:.4rem .75rem;border-radius:var(--btn);font-size:.9rem;font-weight:500}
+header a:hover{background:var(--s2);color:var(--tx)}
+@media(max-width:760px){
+  header{overflow-x:auto;scrollbar-width:none}
+  header::-webkit-scrollbar{display:none}
+  header a{display:inline-flex;white-space:nowrap;flex:none}
+  header a.btn{display:inline-flex}
+}
+@media(max-width:520px){
+  .wrap{padding-inline:1rem}
+  .hero{padding-top:3.2rem}
+  .hero h1{font-size:clamp(2.45rem,13vw,4rem)}
+  #fab{right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));padding:.85rem 1.1rem}
+  #panel{inset:calc(.5rem + env(safe-area-inset-top,0px)) .5rem calc(.5rem + env(safe-area-inset-bottom,0px));width:auto}
+}
+button,a,input{ -webkit-tap-highlight-color:transparent }
+button:disabled{opacity:.55;cursor:not-allowed}
+#panel[aria-hidden="true"]{pointer-events:none}
+#scrim{position:fixed;inset:0;z-index:45;background:rgb(0 0 0/.28);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#scrim.show{opacity:1;visibility:visible}
+#panel{overscroll-behavior:contain}
+.sws i{border:2px solid transparent}
+.sws i[aria-pressed="true"],.sws button[aria-pressed="true"]{outline:2px solid var(--pri);outline-offset:3px}
+:focus-visible{scroll-margin:1rem}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+.btn{font:inherit;font-weight:600;font-size:.95rem;border:0;cursor:pointer;padding:.7rem 1.4rem;border-radius:var(--btn);background:var(--pri);color:var(--onp);box-shadow:var(--sh1);transition:transform .2s,box-shadow .2s;text-decoration:none;display:inline-block}
+.btn:hover{box-shadow:var(--sh3)}.btn:active{transform:scale(.97)}
+.btn.t{background:var(--pc);color:var(--onpc);box-shadow:none}
+.btn.o{background:transparent;color:var(--pri);box-shadow:inset 0 0 0 1px var(--ol)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.hero{padding:calc(5rem*var(--d)) 0 calc(3rem*var(--d))}
+.hero h1{font-size:clamp(2.6rem,8vw,6rem);line-height:.98;letter-spacing:-.035em;font-weight:800;font-variation-settings:"opsz" 144;margin:0 0 1.2rem;max-width:12ch}
+.hero p{font-size:1.2rem;max-width:56ch;color:var(--tx2);margin:0 0 1.6rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.chip{display:inline-flex;align-items:center;padding:.35rem .9rem;border-radius:var(--rs);background:var(--s2);font-size:.85rem;font-weight:500}
+.chip.a{background:var(--tc);color:var(--ontc)}
+section{padding:calc(2.5rem*var(--d)) 0}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.1;letter-spacing:-.025em;font-weight:750;font-variation-settings:"opsz" 96;margin:0 0 .8rem}
+h3{font-size:1.25rem;margin:0 0 .4rem;font-weight:650;letter-spacing:-.01em}
+.lead{color:var(--tx2);max-width:68ch;font-size:1.08rem;margin:0 0 1.6rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--s1);border-radius:var(--rl);padding:calc(1.5rem*var(--d));box-shadow:var(--sh1)}
+.card p{margin:.3rem 0;color:var(--tx2)}
+.card.p{background:var(--pc);color:var(--onpc)}.card.p p{color:inherit;opacity:.85}
+.card.t{background:var(--tc);color:var(--ontc)}.card.t p{color:inherit;opacity:.85}
+.card:nth-child(even){border-radius:var(--rm) var(--rx) var(--rm) var(--rx)}
+.two{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+ul.k{margin:.5rem 0 0;padding-left:1.1rem;color:var(--tx2)}ul.k li{margin:.35rem 0}
+.yes li::marker{content:"✓  ";color:var(--pri);font-weight:800}.no li::marker{content:"✕  ";color:var(--tx2)}
+.demo{background:var(--s1);border-radius:var(--rx);padding:calc(1.6rem*var(--d));box-shadow:var(--sh1);display:grid;gap:1.4rem}
+.chrome{background:var(--s2);border-radius:var(--rl);overflow:hidden}
+.tabs{display:flex;gap:4px;padding:.55rem .6rem 0;overflow-x:auto}
+.tab{padding:.5rem 1rem;border-radius:var(--rs) var(--rs) 0 0;font-size:.85rem;white-space:nowrap;color:var(--tx2)}
+.tab.on{background:var(--bg);color:var(--tx);font-weight:600}
+.omni{display:flex;align-items:center;gap:.6rem;background:var(--bg);padding:.55rem .7rem}
+.omni div{flex:1;background:var(--s2);border-radius:999px;padding:.5rem 1rem;font-size:.9rem;color:var(--tx2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--ol);flex:none}
+.gsearch{background:var(--s2);border-radius:999px;padding:.95rem 1.4rem;color:var(--tx2);display:flex;gap:.8rem;box-shadow:var(--sh1);max-width:560px}
+.fields{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end}
+.tf{border:1px solid var(--ol);border-radius:var(--rs);padding:.7rem 1rem;color:var(--tx2);font-size:.95rem}
+.sw{width:52px;height:32px;border-radius:999px;background:var(--pri);position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--onp)}
+details{background:var(--s1);border-radius:var(--rm);padding:.9rem 1.3rem;margin:.5rem 0}
+summary{cursor:pointer;font-weight:600}details p{color:var(--tx2);margin:.6rem 0 .2rem}
+a.src{color:var(--pri);font-weight:600;overflow-wrap:anywhere}
+.src-list{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.src-list a{display:block;background:var(--s1);padding:1rem 1.2rem;border-radius:var(--rm);color:var(--tx);text-decoration:none;box-shadow:var(--sh1)}
+.src-list a:hover{background:var(--pc);color:var(--onpc)}.src-list small{display:block;color:var(--tx2);margin-top:.2rem}
+footer{padding:3rem 0 6rem;color:var(--tx2);font-size:.9rem}
+#fab{position:fixed;right:calc(1.1rem + env(safe-area-inset-right,0px));bottom:calc(1.1rem + env(safe-area-inset-bottom,0px));z-index:40;padding:1rem 1.5rem;border-radius:var(--rl);box-shadow:var(--sh3);background:var(--pc);color:var(--onpc)}
+#panel{--panel-inset:clamp(1rem,4vw,1.25rem);position:fixed;z-index:50;right:.7rem;top:calc(.7rem + env(safe-area-inset-top,0px));bottom:calc(.7rem + env(safe-area-inset-bottom,0px));width:min(380px,calc(100% - 1.4rem));overflow:auto;border-radius:var(--rx);background:color-mix(in oklab,var(--s1) 82%,transparent);backdrop-filter:blur(var(--blur)) saturate(1.5);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.5);box-shadow:var(--sh3);padding:var(--panel-inset);transform:translateX(120%);transition:transform .35s cubic-bezier(.2,0,0,1);visibility:hidden}
+#panel.open{transform:none;visibility:visible}
+#panel h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.ctl{margin:.9rem 0}.ctl label{display:flex;justify-content:space-between;font-size:.88rem;font-weight:600}.ctl output{color:var(--pri);font-variant-numeric:tabular-nums}
+input[type=range]{
+  --range-track:var(--ol);
+  appearance:none;-webkit-appearance:none;
+  display:block;width:calc(100% + 36px);height:38px;margin:.3rem -18px 0;padding:0 18px;box-sizing:border-box;
+  background:transparent;cursor:pointer;accent-color:var(--pri);touch-action:pan-y
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:30px;border-radius:999px;background:var(--range-track);
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tx) 22%,transparent)
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:6px;
+  border:0;border-radius:50%;background:var(--pri);
+  box-shadow:0 1px 4px rgb(0 0 0/.22)
+}
+input[type=range]::-moz-range-track{
+  height:30px;border-radius:999px;background:var(--range-track);
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tx) 22%,transparent)
+}
+input[type=range]::-moz-range-progress{height:30px;border-radius:999px;background:var(--pri)}
+input[type=range]::-moz-range-thumb{
+  width:18px;height:18px;border:0;border-radius:50%;background:var(--pri);
+  box-shadow:0 1px 4px rgb(0 0 0/.22)
+}
+input[type=range]:focus-visible{outline:3px solid var(--pri);outline-offset:4px}
+.seg{display:flex;gap:4px;margin-top:.4rem}.seg button{flex:1;font:inherit;font-size:.85rem;font-weight:600;border:0;cursor:pointer;padding:.55rem .3rem;background:var(--s2);color:var(--tx);border-radius:var(--btn)}
+.seg button.on{background:var(--pri);color:var(--onp)}
+.sw-row{display:flex;justify-content:space-between;align-items:center;margin:.9rem 0;font-size:.88rem;font-weight:600}
+.tg{appearance:none;width:52px;height:32px;border-radius:999px;background:var(--s2);box-shadow:inset 0 0 0 2px var(--ol);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
+.tg::after{content:"";position:absolute;left:7px;top:7px;width:18px;height:18px;border-radius:50%;background:var(--ol);transition:.2s}
+.tg:checked{background:var(--pri);box-shadow:none}.tg:checked::after{left:25px;top:4px;width:24px;height:24px;background:var(--onp)}
+.sws{display:flex;gap:6px;margin-top:.5rem;flex-wrap:wrap}.sws i,.sws button{width:30px;height:30px;border-radius:calc(var(--r)*.5);cursor:pointer;display:block;padding:0;border:2px solid transparent}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.nm *{transition:none!important;scroll-behavior:auto}.nm .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header>
+<b>M3 → Google</b>
+<a href="#manifest">Letter</a><a href="#principles">Principles</a><a href="#shapes">Shapes</a><a href="#effects">Effects</a><a href="#apps">Google & Chrome</a><a href="#sources">Resources</a>
+<a class="btn t" href="#sources" style="color:var(--onpc)">Contact</a>
+</header>
+<main class="wrap">
+<div class="hero">
+<div class="row" style="margin-bottom:1.2rem"><span class="chip a">Open letter</span><span class="chip">Fan-made concept — not an official Google document</span></div>
+<h1>Google, It’s Time for Material 3. Everywhere.</h1>
+<p>The Google app and Chrome are where billions of people spend much of their time online. They should showcase Material 3: cohesive, calm, expressive, and free from mismatched styles left over from different eras.</p>
+<div class="row"><a class="btn" href="#manifest">Read the letter</a><button class="btn o" id="open2">Explore the design</button></div>
+</div>
+
+<section id="manifest" class="rv">
+<h2>Dear Google,</h2>
+<p class="lead">You created Material Design and showed us how it should evolve: dynamic color, then Material 3, and now Material 3 Expressive. Yet when you open the Google app or Chrome, some screens feel fully up to date while others seem stuck somewhere between 2018 and 2022. This letter is a request to finish what you started.</p>
+<div class="two">
+<div class="card p"><h3>What we see today</h3><p>Some corners are large and friendly, while older panels still have sharp edges. Some colors adapt to the wallpaper, while others remain rigidly gray. Settings, Chrome internal pages, dialogs, and extensions can feel as if they were designed by completely different teams.</p></div>
+<div class="card t"><h3>What we want</h3><p>One consistent visual language: shared shapes, colors, spacing, typography, and motion — from the search bar to every chrome:// page. Users should never have to wonder where one product ends and another begins.</p></div>
+</div>
+</section>
+
+<section id="principles" class="rv">
+<h2>Key design principles</h2>
+<p class="lead">Material 3 is not a collection of trendy buttons; it is a design system. These are the principles that matter most and that we want to see applied consistently across Google and Chrome.</p>
+<div class="grid">
+<div class="card"><h3>Dynamic color</h3><p>A palette starts with a single source color — wallpaper, browser theme, or user choice — and expands into tonal roles: primary, secondary, tertiary, surface, and container. Contrast is designed into the system, so colors do not need to be patched manually.</p></div>
+<div class="card"><h3>Tonal surfaces</h3><p>Use surface-container layers with different tonal values instead of heavy shadows and borders. Tone creates hierarchy, not outlines. The result is cleaner, lighter, and more effective in dark theme.</p></div>
+<div class="card"><h3>Shape with purpose</h3><p>In M3, corner shapes follow a scale — from extra small to extra large and full. Small elements get smaller radii; large containers get larger ones. Using the same radius everywhere is not a system — it is a shortcut.</p></div>
+<div class="card"><h3>Role-based typography</h3><p>Display, headline, title, body, and label. Each role has its own size, weight, and line height. Variable fonts allow weight and width to shift smoothly instead of jumping between Regular and Bold.</p></div>
+<div class="card"><h3>Physics-based motion</h3><p>Use spring animations instead of linear easing: an element slightly catches up, then settles. Motion should explain what happened — opened, collapsed, or confirmed — rather than exist purely for decoration.</p></div>
+<div class="card"><h3>Accessibility by default</h3><p>Provide sufficient contrast, touch targets of at least 48dp, visible focus, support for reduced motion, and text scaling up to 200%. A good M3 interface remains usable with system accessibility settings enabled.</p></div>
+<div class="card"><h3>Visual tactility</h3><p>Smooth animations and consistent corner shapes are pleasing to the eye, especially alongside floating elements — panels, menus, and buttons that seem to sit on their own layer. Subtle press feedback, spring-like motion, and a sense of depth make an interface feel visually tactile: not just polished, but alive and responsive. These details should support interaction, never distract from it.</p></div>
+</div>
+</section>
+
+<section id="moderation" class="rv">
+<h2>Restraint is the key skill</h2>
+<p class="lead">The most common mistake when adopting a new style is overdoing it. Expressive offers many tools, but that does not mean they all need to be used at once. A good interface is like a good conversation: expressive when it matters, calm the rest of the time.</p>
+<div class="two">
+<div class="card"><h3>Do</h3><ul class="k yes"><li>One focal point per screen: the primary button, card, or transition.</li><li>Large shapes for large surfaces, small shapes for small elements.</li><li>Color has a purpose: accent for actions, tertiary for secondary emphasis.</li><li>Animation confirms an action and lasts only as long as needed.</li><li>Density adapts to the task: compact in lists, spacious when reading.</li></ul></div>
+<div class="card"><h3>Don’t</h3><ul class="k no"><li>Gradients, highlights, and blur on every element at once.</li><li>Inconsistent corner radii chosen simply because they “look nicer.”</li><li>Bright containers behind every card — when everything stands out, nothing does.</li><li>Endless decorative animations that distract from the content.</li><li>Sacrificing contrast for a “lighter” look.</li></ul></div>
+</div>
+</section>
+
+<section id="shapes" class="rv">
+<h2>Corners and shapes</h2>
+<p class="lead">Try the live demo below. Open the settings panel (button in the bottom-right corner) and adjust “Global corner radius” — every shape on the page updates from a single variable, just as a proper token system should.</p>
+<div class="demo">
+<div class="row"><button class="btn">Filled</button><button class="btn t">Tonal</button><button class="btn o">Outlined</button><span class="chip a">Filter</span><span class="chip">Suggestion</span></div>
+<div class="fields"><div class="tf">Google Search</div><div class="row"><div class="sw"></div><span style="color:var(--tx2);font-size:.9rem">Switch</span></div></div>
+<div class="gsearch"><span>⌕</span><span>What are you looking for?</span></div>
+<div class="chrome"><div class="tabs"><div class="tab on">New tab</div><div class="tab">Material 3 — m3.material.io</div><div class="tab">Mail</div></div><div class="omni"><span class="dot"></span><span class="dot"></span><div>https://m3.material.io</div><span class="dot" style="background:var(--pri)"></span></div></div>
+</div>
+<p class="lead" style="margin-top:1.4rem">Chrome should also update the parts people see less often: internal pages, permission dialogs, context menus, the bookmarks bar, and extensions. These are often where legacy styles remain — and where people notice inconsistencies.</p>
+</section>
+
+<section id="effects" class="rv">
+<h2>Effects: when to use them</h2>
+<p class="lead">Blur, glow, shadows, and shaders are seasoning, not the main course. You can adjust everything here: glass-like panel blur, shadow strength, and the brightness and speed of the background shader. Push everything to the max and you will see why restraint matters.</p>
+<div class="grid">
+<div class="card"><h3>Blur (glass)</h3><p>Useful for the top bar and floating sheets when there is content underneath. Avoid it behind body text: readability suffers and the GPU has to work harder.</p></div>
+<div class="card"><h3>Shadows and elevation</h3><p>In M3, tone creates most of the hierarchy. Shadows simply reinforce that an element floats — a FAB, menu, or dialog. More than three elevation levels are rarely necessary.</p></div>
+<div class="card"><h3>Shaders and background</h3><p>A subtle animated background can work on welcome and empty screens, in voice mode, or during loading. It should stay unobtrusive, slow down in power-saving mode, and turn off whenever the user asks.</p></div>
+<div class="card"><h3>Motion</h3><p>Springs, shared-element transitions, and subtle press feedback should all be disabled when the system’s reduced-motion setting is enabled.</p></div>
+</div>
+</section>
+
+<section id="apps" class="rv">
+<h2>What we are asking for</h2>
+<div class="two">
+<div class="card p"><h3>In the Google app</h3><ul class="k"><li>One consistent shape scale for the search bar, Discover cards, and bottom navigation.</li><li>Dynamic color everywhere, including widgets, the results screen, and AI Mode.</li><li>Expressive accents reserved for key actions: voice input, visual search, and Lens.</li><li>A refined dark theme with clear separation between surfaces.</li><li>In-app controls for density and text size.</li></ul></div>
+<div class="card t"><h3>In Chrome</h3><ul class="k"><li>Bring all chrome:// pages onto M3 tokens instead of legacy components.</li><li>Use one shared shape scale for tabs, the address bar, menus, and dialogs.</li><li>A browser theme that applies color consistently across every color role.</li><li>Density options: compact for mouse-driven desktops, spacious for touchscreens.</li><li>Consistent extension components: buttons, switches, and input fields.</li></ul></div>
+</div>
+<h3 style="margin-top:2rem">Frequently asked questions</h3>
+<details><summary>Hasn’t Google already moved to Material 3?</summary><p>Partly — and the results are excellent in many places. The request is to complete the transition: remove the remaining legacy styles, especially on less frequently used screens, and maintain the same level of quality across platforms.</p></details>
+<details><summary>Isn’t this too many rounded corners and effects?</summary><p>That is why there is a section about restraint. Expressive is a toolkit, not a requirement to use every tool. The best results come from concentrating expressive elements in a few places.</p></details>
+<details><summary>Why does a shared corner-radius scale matter?</summary><p>Because shape is one of the quickest signals of cohesion. When corner radii follow a shared scale, the interface feels intentional — even if users cannot explain why.</p></details>
+<details><summary>What about performance?</summary><p>Effects such as blur and shaders should be optional, frame-rate limited, and disabled on less powerful devices or when battery saver is on.</p></details>
+</section>
+
+<section id="sources" class="rv">
+<h2>Resources and feedback</h2>
+<p class="lead">Official resources and channels for sharing feedback with Google teams. This is an unofficial concept: its author does not represent Google and is not affiliated with the Material or Chrome teams.</p>
+<div class="src-list">
+<a href="https://m3.material.io" target="_blank" rel="noopener">m3.material.io<small>Official Material 3 documentation: color, shape, typography, and components</small></a>
+<a href="https://material.io" target="_blank" rel="noopener">material.io<small>Material Design home page and system updates</small></a>
+<a href="https://design.google" target="_blank" rel="noopener">design.google<small>Google design blog and research</small></a>
+<a href="https://developer.android.com/develop/ui/compose/designsystems/material3" target="_blank" rel="noopener">Material 3 in Jetpack Compose<small>Guide for Android developers</small></a>
+<a href="https://github.com/material-components/material-web" target="_blank" rel="noopener">material-web на GitHub<small>Material 3 web components; you can open an issue</small></a>
+<a href="https://issues.chromium.org" target="_blank" rel="noopener">issues.chromium.org<small>Chromium issue tracker for Chrome bugs and feature requests</small></a>
+<a href="https://support.google.com/chrome" target="_blank" rel="noopener">Chrome Help<small>How to send feedback: menu → Help → Send feedback, or Alt+Shift+I</small></a>
+<a href="https://support.google.com" target="_blank" rel="noopener">Google Help<small>In the Google app: profile picture → Send feedback</small></a>
+</div>
+</section>
+<footer>Independent fan-made concept. This page is not affiliated with Google and does not represent the company’s official position. Design settings are saved locally in this browser.</footer>
+</main>
+
+<button class="btn" id="fab" aria-controls="panel" aria-expanded="false">Design settings</button>
+<div id="scrim" aria-hidden="true"></div>
+<aside id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" aria-hidden="true" inert>
+<h3><span id="panel-title">Design tokens</span> <button class="btn t" id="close" style="padding:.4rem 1rem">Close</button></h3>
+<div class="ctl"><label>Theme</label><div class="seg" id="theme"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
+<div class="ctl"><label>Seed color</label><div class="sws" id="sws"></div></div>
+<div id="ranges"></div>
+<div class="ctl"><label>Shader style</label><div class="seg" id="mode"><button data-v="0">Waves</button><button data-v="1">Blobs</button><button data-v="2">Rings</button></div></div>
+<div class="sw-row"><span>Pill-shaped buttons</span><input type="checkbox" class="tg" id="pill"></div>
+<div class="sw-row"><span>Animations enabled</span><input type="checkbox" class="tg" id="mo" checked></div>
+<div class="row" style="margin-top:1rem"><button class="btn t" id="copy">Copy CSS</button><button class="btn o" id="reset">Reset</button></div>
+<p id="msg" style="font-size:.85rem;color:var(--tx2);min-height:1.2em"></p>
+</aside>
+
+<script>
+(function () {
+  "use strict";
+
+  const DEFAULTS = {
+    theme: "dark", h: 280, r: 37, el: 3, blur: 10,
+    d: 1, fs: 1.05, sh: 1, sp: 1.6, mode: 0, pill: 1, mo: 1
+  };
+  const STORAGE_KEY = "m3call_v2";
+  const RANGES = [
+    ["h", "Seed color (hue)", 0, 360, 1, "°"],
+    ["r", "Global corner radius", 0, 40, 1, "px"],
+    ["el", "Shadow elevation", 0, 3, .1, "×"],
+    ["blur", "Glass (blur)", 0, 40, 1, "px"],
+    ["d", "Density and spacing", .8, 1.2, .05, "×"],
+    ["fs", "Text size", .9, 1.25, .05, "×"],
+    ["sh", "Shader: brightness", 0, 1, .01, ""],
+    ["sp", "Shader: speed", 0, 3, .1, "×"]
+  ];
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const panel = $("panel");
+  const fab = $("fab");
+  const closeButton = $("close");
+  const scrim = $("scrim");
+  const canvas = $("fx");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function clamp(value, min, max) {
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min;
+  }
+
+  function loadSettings() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {...DEFAULTS};
+      const result = {...DEFAULTS};
+      result.theme = ["auto", "light", "dark"].includes(saved.theme) ? saved.theme : DEFAULTS.theme;
+      RANGES.forEach(([key, , min, max]) => result[key] = clamp(saved[key], min, max));
+      result.mode = [0, 1, 2].includes(Number(saved.mode)) ? Number(saved.mode) : 0;
+      result.pill = saved.pill ? 1 : 0;
+      result.mo = saved.mo ? 1 : 0;
+      return result;
+    } catch (_) {
+      return {...DEFAULTS};
+    }
+  }
+
+  let state = loadSettings();
+  let gl = null, program = null, uniforms = {}, raf = 0, elapsed = 0;
+  let lastFrame = 0, panelReturnFocus = null, scrollPosition = 0;
+  let contextAvailable = false;
+
+  $("ranges").innerHTML = RANGES.map(([key, label, min, max, step]) =>
+    `<div class="ctl"><label for="r_${key}">${label} <output id="o_${key}"></output></label><input type="range" id="r_${key}" min="${min}" max="${max}" step="${step}" aria-label="${label}"></div>`
+  ).join("");
+
+  [265, 25, 145, 200, 320, 60].forEach(hue => {
+    const swatch = document.createElement("button");
+    swatch.type = "button";
+    swatch.style.background = `hsl(${hue} 72% 52%)`;
+    swatch.setAttribute("aria-label", `Select hue ${hue} degrees`);
+    swatch.dataset.hue = hue;
+    swatch.addEventListener("click", () => { state.h = hue; apply(); });
+    $("sws").appendChild(swatch);
+  });
+
+  RANGES.forEach(([key]) => {
+    $("r_" + key).addEventListener("input", event => {
+      const spec = RANGES.find(item => item[0] === key);
+      state[key] = clamp(event.currentTarget.value, spec[2], spec[3]);
+      apply();
+    });
+  });
+
+  function setSegment(id, key, numeric) {
+    [...$(id).children].forEach(button => {
+      button.addEventListener("click", () => {
+        state[key] = numeric ? Number(button.dataset.v) : button.dataset.v;
+        apply();
+      });
+    });
+  }
+  setSegment("theme", "theme", false);
+  setSegment("mode", "mode", true);
+
+  $("pill").addEventListener("change", event => { state.pill = event.currentTarget.checked ? 1 : 0; apply(); });
+  $("mo").addEventListener("change", event => { state.mo = event.currentTarget.checked ? 1 : 0; apply(); });
+  $("reset").addEventListener("click", () => {
+    state = {...DEFAULTS};
+    apply();
+    $("msg").textContent = "Settings reset.";
+  });
+
+  function shader(type, source) {
+    const item = gl.createShader(type);
+    gl.shaderSource(item, source);
+    gl.compileShader(item);
+    if (!gl.getShaderParameter(item, gl.COMPILE_STATUS)) {
+      console.warn("WebGL shader error:", gl.getShaderInfoLog(item));
+      gl.deleteShader(item);
+      return null;
+    }
+    return item;
+  }
+
+  function initGL() {
+    if (contextAvailable) return;
+    try {
+      gl = canvas.getContext("webgl", {alpha: true, premultipliedAlpha: true, powerPreference: "low-power"});
+      if (!gl) return;
+      const vertexSource = "attribute vec2 a; void main(){gl_Position=vec4(a,0.0,1.0);}";
+      const fragmentSource = `
+        precision mediump float;
+        uniform vec2 r; uniform float t; uniform vec3 c; uniform float k; uniform int m;
+        void main(){
+          vec2 u=gl_FragCoord.xy/r.y; float v=0.0;
+          if(m==0){
+            v=.5+.25*sin(u.x*4.0+t)+.25*sin(u.y*5.0-t*1.3+u.x*2.0);
+            v*=.6+.4*sin(u.x*2.0+u.y*3.0+t*.7);
+          } else if(m==1){
+            for(int i=0;i<4;i++){
+              float f=float(i);
+              vec2 p=vec2(.5+.4*sin(t*.5+f*1.7)+f*.3,.5+.35*cos(t*.4+f*2.3));
+              v+=.08/(.02+distance(u,p*vec2(r.x/r.y,1.0)));
+            }
+            v=clamp(v*.35,0.0,1.0);
+          } else {
+            float d=length(u-vec2(r.x/r.y*.5,.5));
+            v=(.5+.5*sin(d*14.0-t*1.5))*smoothstep(1.2,.1,d);
+          }
+          float alpha=clamp(v,0.0,1.0)*k*.45;
+          gl_FragColor=vec4(c*alpha,alpha);
+        }`;
+      const vs = shader(gl.VERTEX_SHADER, vertexSource);
+      const fs = shader(gl.FRAGMENT_SHADER, fragmentSource);
+      if (!vs || !fs) { gl = null; return; }
+      program = gl.createProgram();
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.warn("WebGL program error:", gl.getProgramInfoLog(program));
+        gl = null;
+        return;
+      }
+      gl.useProgram(program);
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      const attribute = gl.getAttribLocation(program, "a");
+      gl.enableVertexAttribArray(attribute);
+      gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
+      ["r", "t", "c", "k", "m"].forEach(name => uniforms[name] = gl.getUniformLocation(program, name));
+      contextAvailable = true;
+    } catch (error) {
+      console.warn("WebGL unavailable:", error);
+      gl = null;
+    }
+  }
+
+  function resizeCanvas() {
+    if (!gl) return;
+    const scale = Math.min(1, window.devicePixelRatio || 1) * .5;
+    const width = Math.max(2, Math.round(innerWidth * scale));
+    const height = Math.max(2, Math.round(innerHeight * scale));
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+  }
+
+  function seedColor() {
+    const hue = state.h / 360;
+    const dark = root.dataset.theme === "dark" ||
+      (root.dataset.theme !== "light" && colorScheme.matches);
+    const saturation = .75, lightness = dark ? .62 : .55;
+    const q = lightness < .5 ? lightness * (1 + saturation) : lightness + saturation - lightness * saturation;
+    const p = 2 * lightness - q;
+    const channel = t => {
+      t = (t + 1) % 1;
+      if (t < 1/6) return p + (q-p)*6*t;
+      if (t < 1/2) return q;
+      if (t < 2/3) return p + (q-p)*(2/3-t)*6;
+      return p;
+    };
+    return [channel(hue + 1/3), channel(hue), channel(hue - 1/3)];
+  }
+
+  function shouldAnimate() {
+    return !!(state.mo && !reducedMotion.matches && !document.hidden && state.sh > 0 && state.sp > 0);
+  }
+
+  function draw(timestamp) {
+    raf = 0;
+    if (!gl || !contextAvailable) return;
+    const delta = lastFrame ? Math.min((timestamp - lastFrame) / 1000, .05) : 0;
+    lastFrame = timestamp;
+    elapsed += delta * state.sp;
+    resizeCanvas();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    const color = seedColor();
+    gl.uniform2f(uniforms.r, canvas.width, canvas.height);
+    gl.uniform1f(uniforms.t, elapsed);
+    gl.uniform3f(uniforms.c, color[0], color[1], color[2]);
+    gl.uniform1f(uniforms.k, state.sh);
+    gl.uniform1i(uniforms.m, state.mode);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (shouldAnimate()) raf = requestAnimationFrame(draw);
+  }
+
+  function stopAnimation() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    lastFrame = 0;
+  }
+
+  function renderShader() {
+    canvas.style.display = state.sh > 0 && gl ? "block" : "none";
+    if (!gl) return;
+    stopAnimation();
+    draw(performance.now());
+    if (shouldAnimate()) raf = requestAnimationFrame(draw);
+  }
+
+  function apply() {
+    root.style.setProperty("--h", state.h);
+    state.r = clamp(state.r, 0, 40);
+    root.style.setProperty("--r", state.r + "px");
+    root.style.setProperty("--el", state.el);
+    root.style.setProperty("--blur", state.blur + "px");
+    root.style.setProperty("--d", state.d);
+    root.style.setProperty("--fs", state.fs);
+    if (state.theme === "auto") root.removeAttribute("data-theme");
+    else root.dataset.theme = state.theme;
+    root.dataset.pill = state.pill ? "on" : "off";
+    root.classList.toggle("nm", !state.mo || reducedMotion.matches);
+
+    RANGES.forEach(([key, , , , step, suffix]) => {
+      $("r_" + key).value = state[key];
+      $("o_" + key).textContent = Number(state[key]).toFixed(step < .1 ? 2 : step < 1 ? 1 : 0) + suffix;
+    });
+    [...$("theme").children].forEach(button => {
+      button.classList.toggle("on", button.dataset.v === state.theme);
+      button.setAttribute("aria-pressed", String(button.dataset.v === state.theme));
+    });
+    [...$("mode").children].forEach(button => {
+      button.classList.toggle("on", Number(button.dataset.v) === state.mode);
+      button.setAttribute("aria-pressed", String(Number(button.dataset.v) === state.mode));
+    });
+    [...$("sws").children].forEach(button => {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.hue) === state.h));
+    });
+    $("pill").checked = !!state.pill;
+    $("mo").checked = !!state.mo;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    renderShader();
+  }
+
+  function openPanel() {
+    if (panel.classList.contains("open")) return;
+    panelReturnFocus = document.activeElement;
+    scrollPosition = window.scrollY;
+    panel.classList.add("open");
+    panel.setAttribute("aria-hidden", "false");
+    panel.removeAttribute("inert");
+    scrim.classList.add("show");
+    fab.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    closeButton.focus();
+  }
+
+  function closePanel() {
+    if (!panel.classList.contains("open")) return;
+    panel.classList.remove("open");
+    panel.setAttribute("aria-hidden", "true");
+    panel.setAttribute("inert", "");
+    scrim.classList.remove("show");
+    fab.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    window.scrollTo(0, scrollPosition);
+    if (panelReturnFocus && typeof panelReturnFocus.focus === "function") panelReturnFocus.focus();
+    else fab.focus();
+  }
+
+  fab.addEventListener("click", openPanel);
+  $("open2").addEventListener("click", openPanel);
+  closeButton.addEventListener("click", closePanel);
+  scrim.addEventListener("click", closePanel);
+
+  document.addEventListener("keydown", event => {
+    if (!panel.classList.contains("open")) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closePanel();
+    } else if (event.key === "Tab") {
+      const focusable = [...panel.querySelectorAll('button:not(:disabled), input:not(:disabled), [href], [tabindex]:not([tabindex="-1"])')]
+        .filter(element => element.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const temporary = document.createElement("textarea");
+    temporary.value = text;
+    temporary.setAttribute("readonly", "");
+    temporary.style.position = "fixed";
+    temporary.style.opacity = "0";
+    document.body.appendChild(temporary);
+    temporary.select();
+    const success = document.execCommand("copy");
+    temporary.remove();
+    if (!success) throw new Error("Clipboard unavailable");
+  }
+
+  $("copy").addEventListener("click", async () => {
+    const css = `:root {
+  --md-seed-hue: ${state.h};
+  --md-shape-global: ${state.r}px;
+  --md-elevation-scale: ${state.el};
+  --md-glass-blur: ${state.blur}px;
+  --md-density: ${state.d};
+  --md-font-scale: ${state.fs};
+  --md-shader-intensity: ${state.sh};
+  --md-shader-speed: ${state.sp};
+}`;
+    try {
+      await copyText(css);
+      $("msg").textContent = "CSS tokens copied.";
+    } catch (_) {
+      $("msg").textContent = "Could not copy. Check your browser permissions.";
+    }
+  });
+
+  canvas.addEventListener("webglcontextlost", event => {
+    event.preventDefault();
+    stopAnimation();
+    gl = null;
+    contextAvailable = false;
+    canvas.style.display = "none";
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    gl = null;
+    program = null;
+    uniforms = {};
+    contextAvailable = false;
+    initGL();
+    renderShader();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopAnimation();
+    else renderShader();
+  });
+  window.addEventListener("resize", () => renderShader(), {passive: true});
+  colorScheme.addEventListener?.("change", apply);
+  reducedMotion.addEventListener?.("change", apply);
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: .08});
+    document.querySelectorAll(".rv").forEach(element => observer.observe(element));
+  } else {
+    document.querySelectorAll(".rv").forEach(element => element.classList.add("in"));
+  }
+
+  initGL();
+  apply();
+})();
+</script>
+</body>
+</html>
